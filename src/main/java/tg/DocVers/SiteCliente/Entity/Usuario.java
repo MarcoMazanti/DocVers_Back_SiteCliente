@@ -18,8 +18,10 @@ public class Usuario {
     private Long id;
     private Long idInstituicao;
     private String nome;
-    @Column(unique = true) private String email;
+    @Column(nullable = false, unique = true)
+    private String email;
     private String telefone;
+    @Column(nullable = false)
     private String senhaHash;
     @Enumerated(EnumType.STRING)
     private SituacaoUsuario situacao; // CONVIDADO, ATIVO, INATIVO

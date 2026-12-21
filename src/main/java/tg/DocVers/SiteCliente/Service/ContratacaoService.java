@@ -79,18 +79,18 @@ public class ContratacaoService {
         instituicao = instituicaoRepository.save(instituicao);
 
         int meses = meses(dto.ciclo());
+        LocalDate hoje = LocalDate.now();
         Contrato contrato = new Contrato(
                 UUID.randomUUID(),
                 instituicao.getId(),
                 plano.getId(),
                 dto.ciclo(),
-                LocalDate.now().plusMonths(meses),
                 valorBase(plano, dto.ciclo(), meses),
                 plano.getPrecoPoloAdicional(),
-                plano.getPolosIncluidos(),
+                plano.getPolosIncluidos(), // limitePolos
                 plano.getArmazenamentoGb(),
                 plano.getChamadasApiMes());
-        contrato.setStatus(StatusContrato.ATIVO);
+        contrato.ativar(hoje, hoje.plusMonths(meses)); // status ATIVO + dataInicio + dataFim
         contrato = contratoRepository.save(contrato);
 
         var u = dto.usuario();

@@ -100,6 +100,12 @@ class ContratacaoServiceTest {
         assertEquals(StatusContrato.ATIVO, contrato.getValue().getStatus());
         assertEquals(1L, contrato.getValue().getIdInstituicao());
         assertEquals(new BigDecimal("300.00"), contrato.getValue().getValorBase());
+        assertEquals(2, contrato.getValue().getLimitePolos());
+        assertEquals(0, contrato.getValue().getPolosAdicionais());
+        assertEquals(10, contrato.getValue().getLimiteArmazenamentoGb());
+        assertEquals(LocalDate.now(), contrato.getValue().getDataInicio());
+        assertEquals(LocalDate.now().plusMonths(3), contrato.getValue().getDataFim());
+        assertNotNull(contrato.getValue().getCriadoEm());
 
         ArgumentCaptor<Usuario> usuario = ArgumentCaptor.forClass(Usuario.class);
         verify(usuarioRepository).save(usuario.capture());
@@ -117,6 +123,7 @@ class ContratacaoServiceTest {
         ArgumentCaptor<Contrato> contrato = ArgumentCaptor.forClass(Contrato.class);
         verify(contratoRepository).save(contrato.capture());
         assertEquals(new BigDecimal("1000.00"), contrato.getValue().getValorBase());
+        assertEquals(LocalDate.now().plusMonths(12), contrato.getValue().getDataFim());
     }
 
     @Test

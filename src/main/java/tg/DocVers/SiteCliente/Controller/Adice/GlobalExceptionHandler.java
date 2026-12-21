@@ -82,6 +82,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleGeneric(Exception ex) {
+        // 404 (rota inexistente), 405, 415... lançados pelo próprio Spring MVC mantêm o status correto
+        if (ex instanceof org.springframework.web.ErrorResponse springError) {
+            HttpStatus status = HttpStatus.valueOf(springError.getStatusCode().value());
+            return resposta(status, status.getReasonPhrase());
+        }
+
         // Detalhe só no log: não expor mensagens internas ao cliente
         logger.log(Level.SEVERE, "Erro não tratado", ex);
         return resposta(HttpStatus.INTERNAL_SERVER_ERROR, "Erro interno do servidor.");

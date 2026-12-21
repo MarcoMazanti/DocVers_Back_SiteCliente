@@ -40,14 +40,14 @@ public class Contrato {
     private LocalDateTime canceladoEm;
     private String motivoCancelamento;
 
-    public Contrato(UUID codigoPublico, Long idInstituicao, Long idPlano, CicloCobranca ciclo, LocalDate dataFim, BigDecimal valorBase, BigDecimal valorPoloAdicional, int limitePolos, long limiteArmazenamentoGb, long limiteChamadasApiMes) {
+    public Contrato(UUID codigoPublico, Long idInstituicao, Long idPlano, CicloCobranca ciclo, BigDecimal valorBase, BigDecimal valorPoloAdicional, int limitePolos, long limiteArmazenamentoGb, long limiteChamadasApiMes) {
         this.codigoPublico = codigoPublico;
         this.idInstituicao = idInstituicao;
         this.idPlano = idPlano;
         status = StatusContrato.PENDENTE_PAGAMENTO;
         this.ciclo = ciclo;
-        dataInicio = LocalDate.now();
-        this.dataFim = dataFim;
+        dataInicio = null;
+        this.dataFim = null;
         renovacaoAutomatica = false;
         this.valorBase = valorBase;
         this.valorPoloAdicional = valorPoloAdicional;
@@ -58,5 +58,14 @@ public class Contrato {
         criadoEm = LocalDateTime.now();
         canceladoEm = null;
         motivoCancelamento = null;
+    }
+
+    public void ativar(LocalDate inicio, LocalDate fim) {
+        if (inicio == null || fim == null || fim.isBefore(inicio)) {
+            throw new IllegalArgumentException("A vigência do contrato é inválida.");
+        }
+        this.status = StatusContrato.ATIVO;
+        this.dataInicio = inicio;
+        this.dataFim = fim;
     }
 }

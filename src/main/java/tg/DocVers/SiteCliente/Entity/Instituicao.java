@@ -28,17 +28,21 @@ public class Instituicao {
     @Enumerated(EnumType.STRING)
     private SituacaoEmpresa situacao;
 
-    public Instituicao(Long idMatriz, Long idEndereco, String nomeFantasia, String razaoSocial, String clientId, String clientSecret) {
+    public Instituicao(Long idMatriz, Long idEndereco, String cnpj, String emailInstitucional, String telefone,
+                       String nomeFantasia, String razaoSocial, String clientId, String clientSecret) {
         this.idMatriz = idMatriz;
         this.idEndereco = idEndereco;
+        setCnpj(cnpj);
+        this.emailInstitucional = emailInstitucional;
+        this.telefone = telefone;
         this.nomeFantasia = nomeFantasia;
         this.razaoSocial = razaoSocial;
         this.clientId = clientId;
         this.clientSecret = clientSecret;
-        situacao = SituacaoEmpresa.INATIVA;
+        situacao = SituacaoEmpresa.ATIVA;
     }
 
     public void setCnpj(String cnpj) {
-        this.cnpj = cnpj.replaceAll("[^0-9]", "");
+        this.cnpj = cnpj == null ? null : cnpj.replaceAll("[^0-9]", "");
     }
 }

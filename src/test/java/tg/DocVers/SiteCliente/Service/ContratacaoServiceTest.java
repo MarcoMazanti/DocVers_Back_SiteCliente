@@ -1,4 +1,4 @@
-package tg.DocVers.SiteCliente;
+package tg.DocVers.SiteCliente.Service;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,7 +14,6 @@ import tg.DocVers.SiteCliente.DTO.ContratacaoRespostaDTO;
 import tg.DocVers.SiteCliente.Entity.*;
 import tg.DocVers.SiteCliente.Exception.*;
 import tg.DocVers.SiteCliente.Repository.*;
-import tg.DocVers.SiteCliente.Service.ContratacaoService;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

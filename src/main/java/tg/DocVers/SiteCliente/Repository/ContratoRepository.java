@@ -10,4 +10,5 @@ import java.util.UUID;
 @Repository
 public interface ContratoRepository extends JpaRepository<Contrato, Long> {
     Optional<Contrato> findByCodigoPublico(UUID codigo);
+    Optional<Contrato> findFirstByIdInstituicaoOrderByIdDesc(Long idInstituicao);
 }

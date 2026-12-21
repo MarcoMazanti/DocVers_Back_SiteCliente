@@ -1,6 +1,7 @@
 package tg.DocVers.SiteCliente.Entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -58,6 +59,19 @@ public class Contrato {
         criadoEm = LocalDateTime.now();
         canceladoEm = null;
         motivoCancelamento = null;
+    }
+
+    public Contrato(UUID codigoPublico, Long idInstituicao, Long idPlano, CicloCobranca ciclo, LocalDate dataFim, BigDecimal valorBase, BigDecimal valorPoloAdicional, int polosAdicionais, long limiteArmazenamentoGb, long limiteChamadasApiMes) {
+        this.codigoPublico = codigoPublico;
+        this.idInstituicao = idInstituicao;
+        this.idPlano = idPlano;
+        this.ciclo = ciclo;
+        this.dataFim = dataFim;
+        this.valorBase = valorBase;
+        this.valorPoloAdicional = valorPoloAdicional;
+        this.polosAdicionais = polosAdicionais;
+        this.limiteArmazenamentoGb = limiteArmazenamentoGb;
+        this.limiteChamadasApiMes = limiteChamadasApiMes;
     }
 
     public void ativar(LocalDate inicio, LocalDate fim) {
